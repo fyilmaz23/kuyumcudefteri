@@ -5,7 +5,7 @@ lang: tr
 
 # Kuyumcu Defteri – Gizlilik Politikası ve KVKK Aydınlatma Metni
 
-Son güncelleme: 23.12.2026
+Son güncelleme: 27.12.2026
 
 Bu metin, Kuyumcu Defteri'nin Windows ve Android uygulamaları ("Uygulama") için geçerlidir. Uygulama, kuyumcuların
 müşteri, altın ve döviz hesaplarını tuttuğu bir defterdir.
@@ -23,7 +23,7 @@ müşteri, altın ve döviz hesaplarını tuttuğu bir defterdir.
 ## 1. Defterinizdeki müşteri verileri
 
 Uygulamaya siz (işletme) şu verileri girersiniz: müşteri adı ve telefon numarası; işlemler (tutar, cins, tarih,
-açıklama, emanetler); stok kayıtları; iş yeri adı ve ayarlar.
+açıklama, müşteriye teslim edilecekler); stok kayıtları; iş yeri adı ve ayarlar.
 
 **Bu verilerin veri sorumlusu, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) bakımından sizin işletmenizdir.**
 Hangi müşteriyi, hangi amaçla kaydedeceğinize siz karar verirsiniz. Geliştirici bu verilere erişmez ve onları sizin
@@ -37,7 +37,8 @@ Bir kuyumcunun müşterisiyseniz ve bu Uygulamada tuttuğu kaydınızla ilgili t
 - **Windows:** Bilgisayarınızda, Uygulamanın kendi klasöründe. Yerel yedekler Belgeler klasörünüze alınır; son 30 günün
   yedekleri (en az 10 yedek) saklanır.
 - **Google Drive (isteğe bağlı):** Google hesabınızı bağlarsanız yedekler **sizin** Drive'ınızdaki "Kuyumcu Defteri
-  Yedekleri" klasörüne yüklenir. Son 14 günün ve son 12 ayın yedekleri saklanır.
+  Yedekleri" klasörüne yüklenir. 2.6.0'dan sonraki sürümlerde yedek, bilgisayarınızdan çıkmadan sizin belirlediğiniz yedek
+  parolasıyla şifrelenir; Google içeriğini okuyamaz. Son 14 günün ve son 12 ayın yedekleri saklanır.
 - **Android (salt okunur):** Drive'ınızdaki son yedek doğrudan telefona iner ve Uygulamanın özel alanında durur. Android'in
   bulut yedeğine ve cihazdan cihaza aktarıma dahil edilmez. Uygulama kaldırılınca silinir.
 
@@ -45,14 +46,24 @@ Bir kuyumcunun müşterisiyseniz ve bu Uygulamada tuttuğu kaydınızla ilgili t
 
 - Google ile iletişim şifreli bağlantıyla (HTTPS) yapılır. Bilgisayardaki Google bağlantı bilgisi, Windows'un kullanıcı
   hesabınıza bağlı korumasıyla şifrelenerek saklanır.
-- Defter dosyası ve yedekler ayrıca parolayla **şifrelenmez**. Bilgisayarınızda ve telefonunuzda ekran kilidi, Google
+- **Drive yedeği (2.6.0'dan sonraki sürümler):** Yedek parolanızdan türetilen anahtarla (PBKDF2, AES-256-GCM) şifrelenir. Parola
+  geliştiriciye veya Google'a gönderilmez ve hiçbir yerde saklanmaz; türetilen anahtar bilgisayarınızın ve telefonunuzun güvenli
+  deposunda durur. **Parolayı kaybederseniz Drive'daki yedek açılamaz; geliştirici de açamaz.** Drive'ı daha eski bir sürümde
+  bağladıysanız, Ayarlar'da parola belirleyene kadar yedekler şifresiz sürer ve Uygulama sizi uyarır. Daha önce yüklenmiş şifresiz
+  yedekleri aynı yerden silebilirsiniz. Dosya adları, boyutları ve yükleme zamanları ile altın fiyatı dosyası şifrelenmez.
+- Bilgisayardaki defter dosyası ve yerel yedekler ile telefona inen kopya ayrıca parolayla **şifrelenmez**. Bilgisayarınızda ve telefonunuzda ekran kilidi, Google
   hesabınızda iki adımlı doğrulama kullanmanızı öneririz.
 
 ### Nasıl silinir?
 
 - **Müşteri veya işlem silme:** Kayıt ekranlardan ve hesaplardan kaldırılır, ama veritabanı dosyasında "silindi" işaretiyle
-  kalır ve daha önce alınmış yedeklerde de bulunabilir. Bir müşterinizin verisini tamamen yok etmeniz gerekiyorsa
-  kuyumcudefteri@outlook.com adresine yazın; nasıl yapılacağı konusunda yardım edilir.
+  kalır ve daha önce alınmış yedeklerde de bulunabilir.
+- **Müşteriyi kalıcı silme (Windows, 2.6.0'dan sonraki sürümler):** Müşteriyi listeden sildikten sonra Ayarlar → Kişisel Veriler bölümünde
+  "Kalıcı sil" düğmesini kullanın. Müşterinin adı, telefonu ve bütün işlemleri veritabanından geri döndürülemez biçimde silinir. Stok
+  ve kasa hareketlerinin miktarı ve tutarı kalır, müşteriyle bağı kesilir. Aynı bölümdeki "Eski Yedekleri Temizle" yeni bir yedek
+  alır ve bilgisayardaki, bağlıysa Google Drive'daki önceki yedekleri kalıcı siler. Silme işleminin tarihi, kayıt numarası ve işlem
+  sayısı (ad ve telefon olmadan) bilgisayarınızda saklanır. Ürün notlarına elle yazdığınız adları, dışa aktardığınız dosyaları ve
+  başka yere kopyaladığınız yedekleri kendiniz silmelisiniz. Eski bir sürüm kullanıyorsanız kuyumcudefteri@outlook.com adresine yazın.
 - **Bütün veriler:** Uygulamayı kaldırın, Uygulamanın veri klasörünü ve Belgeler'deki yedek klasörünü silin.
 - **Google Drive:** "Kuyumcu Defteri Yedekleri" klasörünü silin. Uygulamaya verdiğiniz izni
   <https://myaccount.google.com/permissions> adresinden kaldırabilirsiniz.
@@ -72,7 +83,8 @@ Uygulamanın Google API'lerinden aldığı bilgileri kullanımı, Sınırlı Kul
 [Google API Hizmetleri Kullanıcı Verileri Politikası](https://developers.google.com/terms/api-services-user-data-policy)'na uyar.
 
 Google'ın sunucuları yurt dışında bulunabilir. Müşteri verilerinizi Drive'a yedeklemek işletmeniz açısından KVKK'nın
-9. maddesi anlamında yurt dışına aktarım sayılabilir. Drive yedeği kapalı gelir; açmak sizin kararınızdır.
+9. maddesi anlamında yurt dışına aktarım sayılabilir. Yedeğin şifreli olması bu durumu tek başına ortadan kaldırmayabilir. Drive
+yedeği kapalı gelir; bağlanmadan önce Uygulama bunu size gösterir ve onayınızı ister. Açmak sizin kararınızdır.
 
 ## 3. Kamera ve yerel ağ
 
